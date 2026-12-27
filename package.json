@@ -1,0 +1,59 @@
+{
+  "name": "n8n-nodes-upvotepulse",
+  "version": "0.1.0",
+  "description": "n8n community node for UpvotePulse: read-only Reddit public posts, nested comments, search, author snapshots, and monitor events.",
+  "keywords": [
+    "n8n-community-node-package",
+    "upvotepulse",
+    "reddit",
+    "reddit-api",
+    "reddit-rss",
+    "reddit-monitoring",
+    "webhook",
+    "atom-feed",
+    "social-listening",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://upvotepulse.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/upvotepulse/n8n-nodes-upvotepulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/upvotepulse/n8n-nodes-upvotepulse/issues"
+  },
+  "author": {
+    "name": "UpvotePulse",
+    "email": "support@upvotepulse.com",
+    "url": "https://upvotepulse.com/"
+  },
+  "main": "dist/nodes/UpvotePulse/UpvotePulse.node.js",
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs'),p=require('path');fs.mkdirSync(p.join('dist','nodes','UpvotePulse'),{recursive:true});for(const f of ['upvotepulse.svg','upvotepulse.dark.svg'])fs.copyFileSync(p.join('nodes','UpvotePulse',f),p.join('dist','nodes','UpvotePulse',f));\"",
+    "dev": "tsc --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "workflows",
+    "README.md",
+    "LICENSE"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/UpvotePulseApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/UpvotePulse/UpvotePulse.node.js"
+    ]
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "devDependencies": {
+    "n8n-workflow": "^3.6.1",
+    "typescript": "^5.7.2"
+  }
+}

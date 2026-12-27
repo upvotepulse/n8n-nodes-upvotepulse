@@ -1,0 +1,53 @@
+{
+  "name": "Reddit RSS Replacement to Slack (UpvotePulse)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "minutes", "minutesInterval": 15 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "resource": "subreddit",
+        "operation": "listPosts",
+        "subreddit": "saas",
+        "sort": "new",
+        "limit": 10
+      },
+      "id": "upvotepulse-posts",
+      "name": "UpvotePulse Subreddit Posts",
+      "type": "n8n-nodes-upvotepulse.upvotePulse",
+      "typeVersion": 1,
+      "position": [460, 260],
+      "credentials": {
+        "upvotePulseApi": { "name": "UpvotePulse API" }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.title }} — {{ $json.permalink }}"
+      },
+      "id": "slack-notify",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [720, 260]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [[{ "node": "UpvotePulse Subreddit Posts", "type": "main", "index": 0 }]]
+    },
+    "UpvotePulse Subreddit Posts": {
+      "main": [[{ "node": "Post to Slack", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

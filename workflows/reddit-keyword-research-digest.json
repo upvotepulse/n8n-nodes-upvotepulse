@@ -1,0 +1,41 @@
+{
+  "name": "Reddit Keyword Research Digest (UpvotePulse)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 6 }]
+        }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 260]
+    },
+    {
+      "parameters": {
+        "resource": "search",
+        "operation": "searchPosts",
+        "q": "reddit rss alternative",
+        "sort": "new",
+        "time": "day",
+        "limit": 25
+      },
+      "id": "upvotepulse-search",
+      "name": "Search Public Reddit",
+      "type": "n8n-nodes-upvotepulse.upvotePulse",
+      "typeVersion": 1,
+      "position": [460, 260],
+      "credentials": {
+        "upvotePulseApi": { "name": "UpvotePulse API" }
+      }
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [[{ "node": "Search Public Reddit", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
