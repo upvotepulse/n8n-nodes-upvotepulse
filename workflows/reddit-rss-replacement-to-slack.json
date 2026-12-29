@@ -19,6 +19,7 @@
         "operation": "listPosts",
         "subreddit": "saas",
         "sort": "new",
+        "time": "day",
         "limit": 10
       },
       "id": "upvotepulse-posts",
@@ -32,13 +33,24 @@
     },
     {
       "parameters": {
+        "fieldToSplitOut": "data",
+        "options": {}
+      },
+      "id": "split-out-posts",
+      "name": "Split Out Posts",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [700, 260]
+    },
+    {
+      "parameters": {
         "text": "={{ $json.title }} — {{ $json.permalink }}"
       },
       "id": "slack-notify",
       "name": "Post to Slack",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.2,
-      "position": [720, 260]
+      "position": [940, 260]
     }
   ],
   "connections": {
@@ -46,6 +58,9 @@
       "main": [[{ "node": "UpvotePulse Subreddit Posts", "type": "main", "index": 0 }]]
     },
     "UpvotePulse Subreddit Posts": {
+      "main": [[{ "node": "Split Out Posts", "type": "main", "index": 0 }]]
+    },
+    "Split Out Posts": {
       "main": [[{ "node": "Post to Slack", "type": "main", "index": 0 }]]
     }
   },

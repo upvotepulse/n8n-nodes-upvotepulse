@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-upvotepulse",
-  "version": "0.1.0",
-  "description": "n8n community node for UpvotePulse: read-only Reddit public posts, nested comments, search, author snapshots, and monitor events.",
+  "version": "0.2.0",
+  "description": "n8n community node for UpvotePulse: read-only Reddit public posts, nested comments, search, author snapshots, and monitors.",
   "keywords": [
     "n8n-community-node-package",
     "upvotepulse",
